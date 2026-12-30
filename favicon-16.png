@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>لمة — تطبيق محادثة ومجتمع بالعربي</title>
+<meta name="description" content="لمة تطبيق عربي يجمع المحادثات والمجموعات والقنوات والمنشورات والقصص والريلز في مكان واحد. مجاني، ويعمل من المتصفح على الهاتف والكمبيوتر.">
+<link rel="manifest" href="/api/manifest" id="mf">
+<meta name="theme-color" content="#0d9488" id="tc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="لمة">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" id="fav">
+<link rel="icon" href="/favicon-16.png" sizes="16x16">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="/mark.svg" color="#0d9488">
+<link rel="stylesheet" href="/style.css?v=262">
+</head>
+<body class="bubbles-white">
+
+<div id="netov" class="netov hidden"></div>
+
+<div id="splash" aria-hidden="true">
+  <div class="spwrap">
+    <div class="spstage"><svg class="lmk" viewBox="0 0 200 124" width="150" height="93" aria-hidden="true"><g class="lmo"><g transform="rotate(-22 100 62)"><ellipse cx="100" cy="62" rx="92" ry="45" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".5"/><circle class="lmdot" r="6.5" fill="currentColor"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 100,17 A 92,45 0 1,1 100,107 A 92,45 0 1,1 100,17"/></circle></g></g><text x="100" y="92" text-anchor="middle" font-family="Inter,Noto Sans Arabic,sans-serif" font-size="80" font-weight="800" fill="currentColor" letter-spacing="-2">لمّة</text></svg></div>
+    <div class="spname" id="spName">لمّة</div>
+  </div>
+</div>
+
+<div id="auth">
+  <div class="acard">
+    <div class="logo"><span class="mark" id="authMark">K</span><span id="authName">Chat</span></div>
+    <div class="sub" data-i18n="auth.sub">Sign up with a username and password. No phone number shown to anyone.</div>
+    <div class="err" id="authErr"></div>
+
+    <form id="loginForm">
+      <input id="lgUser" data-i18n-ph="auth.username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <input id="lgPass" type="password" data-i18n-ph="auth.password" placeholder="Password" autocomplete="current-password">
+      <button class="btn" type="submit" id="lgBtn" data-i18n="auth.login">Log in</button>
+      <div style="text-align:center;margin-top:10px"><button type="button" id="toReset" class="linkbtn" data-i18n="auth.forgot">Forgot password?</button></div>
+    </form>
+
+    <form id="signupForm" class="hidden">
+      <input id="suName" data-i18n-ph="auth.name" placeholder="Your display name" autocomplete="name">
+      <input id="suUser" data-i18n-ph="auth.usernameNew" placeholder="Username (english, 3+ characters)" autocapitalize="none" spellcheck="false">
+      <input id="suPhone" type="tel" data-i18n-ph="auth.phone" placeholder="Phone number (only the owner can see it)" autocomplete="tel">
+      <input id="suPass" type="password" data-i18n-ph="auth.passwordNew" placeholder="Password (8+ characters)" autocomplete="new-password">
+      <div class="gdr" id="suGender">
+        <button type="button" data-g="m" data-i18n="auth.male">Male</button>
+        <button type="button" data-g="f" data-i18n="auth.female">Female</button>
+        <button type="button" data-g="" class="on" data-i18n="auth.undisclosed">Prefer not to say</button>
+      </div>
+      <button class="btn" type="submit" id="suBtn" data-i18n="auth.signup">Create account</button>
+      <p class="consent" style="font-size:12.5px;opacity:.75;margin:10px 2px 0;line-height:1.7">بالتسجيل أنت توافق على <a href="/terms/" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="/privacy/" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
+    </form>
+
+    <div class="sw-lnk" id="authSwitch"></div>
+    <div class="note" data-i18n="auth.note">Free. Your phone number is stored privately and never shown to other users.</div>
+    <div style="text-align:center;margin-top:14px"><button type="button" id="authLang" class="linkbtn">العربية</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;font-size:12.5px">
+      <a href="/what-is-lamma/" style="color:#7d87a3;text-decoration:none;padding:6px 10px;border:1px solid #e9ecf6;border-radius:999px">إيه هو لمة؟</a>
+      <a href="/why-lamma/" style="color:#7d87a3;text-decoration:none;padding:6px 10px;border:1px solid #e9ecf6;border-radius:999px">ليه تستخدمها؟</a>
+      <a href="/faq/" style="color:#7d87a3;text-decoration:none;padding:6px 10px;border:1px solid #e9ecf6;border-radius:999px">أسئلة شائعة</a>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="hdr" id="mainHdr">
+    <div class="brand"><span class="mark" id="hdrMark"></span><span id="brandName">Chat</span></div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="btnLang" aria-label="Language">EN</button>
+    <button class="iconbtn" id="btnNew" aria-label="New"></button>
+    <button class="iconbtn" id="btnSearch" aria-label="Search"></button>
+    <button class="iconbtn" id="btnDark" aria-label="Dark mode"></button>
+  </header>
+
+  <section class="screen" id="s-stories">
+    <div class="sthdr">
+      <b id="stTitle">التحديثات</b>
+      <button class="iconbtn" id="stSearch" aria-label="بحث"></button>
+      <button class="iconbtn" id="stMenu" aria-label="قائمة"></button>
+    </div>
+    <div id="stWrap"></div>
+    <button class="stcam" id="stCam" aria-label="كاميرا"></button>
+  </section>
+
+  <section class="screen on" id="s-chats">
+    <div class="searchbar"><input id="qPeople" data-i18n-ph="chats.search" placeholder="Search people by name or @username"></div>
+    <div id="peopleResults"></div>
+    <div class="ctabsbar"><div class="ctabs" id="chatTabs"></div><button class="ctab cadd" id="ctAdd" aria-label="فولدر جديد">+</button></div>
+    <div class="archrow" id="archRow"></div>
+    <div id="chatsList" class="rows"></div>
+    <button class="archFab" id="archFab" aria-label="المؤرشفة"><span class="archIco"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18v9.4a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 19.4V10Z"/><path d="M2.6 4.2h18.8V9H2.6z"/><path d="M12 12.6v4.6"/><path d="m9.6 15 2.4 2.4 2.4-2.4"/></svg></span><b id="archN">0</b></button>
+    <div class="fabbg" id="fabBg"></div>
+    <div class="fabmenu" id="fabMenu">
+      <button class="fbit" data-f="contacts" aria-label="Contacts"></button>
+      <button class="fbit" data-f="group" aria-label="New group"></button>
+      <button class="fbit" data-f="chat" aria-label="New chat"></button>
+      <button class="fbit" data-f="bcast" aria-label="Broadcast list"></button>
+    </div>
+    <button class="fab" id="fabNew" aria-label="New chat"></button>
+  </section>
+
+  <section class="screen" id="s-community">
+    <div class="commhead"><b id="commTitle">المجتمع</b><small id="commSub">كل قسم في صفحة خاصة</small></div>
+    <div id="commNav"></div>
+  </section>
+
+  <section class="screen" id="s-reels">
+    <div class="rTop"><b>الريلز</b><button class="rSaved" id="reelSaved"><span>المحفوظة</span></button><button class="rPost" id="reelPost"><span>ريل</span></button></div>
+    <div class="rtabs" id="reelTabs"><button class="rtab on" data-rtab="you">لك</button><button class="rtab" data-rtab="following">متابَعين</button><button class="rtab" data-rtab="top">الأكثر تفاعل</button></div>
+    <div class="reelsfeed" id="reelsFeed"></div>
+  </section>
+
+  <section class="screen" id="s-gcall">
+    <div class="gcTop"><span class="gcDot" id="gcDot"></span><b id="gcName">مكالمة جماعية</b><small id="gcSub">جارٍ الاتصال…</small></div>
+    <div class="gcGrid" id="gcGrid"></div>
+    <div class="gcCtl">
+      <button class="gcb" id="gcMute"><span>كتم</span></button>
+      <button class="gcb" id="gcCam"><span>الكاميرا</span></button>
+      <button class="gcb danger" id="gcEnd"><span>خروج</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-live">
+    <div class="lvTop"><button class="iconbtn" id="lvBack"></button><div class="lvTitle"><b id="lvName">بث مباشر</b><small id="lvSub"></small></div><span class="lvDot" id="lvDot"></span></div>
+    <div class="lvStage" id="lvStage"><video id="lvVideo" playsinline webkit-playsinline autoplay muted></video><div class="lvIdle" id="lvIdle"><b>لا يوجد بث الآن</b><span>ابدأ بثًا مباشرًا وشاهدك متابعوك لحظة بلحظة.</span><button class="btn" id="lvStart">ابدأ بثًا مباشرًا</button></div></div>
+    <div class="lvBar"><span id="lvCount">0 مشاهد</span><button class="lvEnd" id="lvEnd">إنهاء البث</button></div>
+    <div class="lvChat" id="lvChat"></div>
+    <div class="lvComposer"><input id="lvMsg" placeholder="اكتب تعليقًا…" maxlength="300"><button id="lvSend">إرسال</button></div>
+  </section>
+
+  <section class="screen" id="s-feed">
+    <div class="hubhdr"><button class="iconbtn" id="fdBack"></button><div class="info"><b id="fdTitle"></b></div></div>
+    <div class="segs" id="commSegs"></div>
+    <div class="commbox" id="commBox"></div>
+    <div id="commList"></div>
+  </section>
+
+  <section class="screen" id="s-chans">
+    <div class="hubhdr"><button class="iconbtn" id="cnBack"></button><div class="info"><b id="cnTitle"></b></div></div>
+    <div id="chanStrip"></div>
+  </section>
+
+  <section class="screen" id="s-channel">
+    <div id="chanBody"></div>
+  </section>
+
+  <section class="screen" id="s-contacts">
+    <div class="searchbar"><input id="qContacts" data-i18n-ph="contacts.search" placeholder="Find someone to message"></div>
+    <div id="contactsResults" class="rows"></div>
+    <div id="contactsList" class="rows"></div>
+  </section>
+
+  <section class="screen" id="s-calls">
+    <div id="callsBody"></div>
+  </section>
+
+  <section class="screen" id="s-opps"><div class="hubhdr"><button class="iconbtn" id="opBack"></button><div class="info"><b id="opTitle"></b></div></div><div id="oppsBody"></div></section>
+  <section class="screen" id="s-skills"><div class="hubhdr"><button class="iconbtn" id="skBack"></button><div class="info"><b id="skTitle"></b></div></div><div id="skillsBody"></div></section>
+  <section class="screen" id="s-wfh"><div class="hubhdr"><button class="iconbtn" id="wfBack"></button><div class="info"><b id="wfTitle"></b></div></div><div id="wfhBody"></div></section>
+  <section class="screen" id="s-qa"><div class="hubhdr"><button class="iconbtn" id="qaBack"></button><div class="info"><b id="qaTitle"></b></div></div><div id="qaBody"></div></section>
+  <section class="screen" id="s-ask"><div class="hubhdr"><button class="iconbtn" id="akBack"></button><div class="info"><b id="akTitle"></b></div></div><div id="askBody"></div></section>
+  <section class="screen" id="s-idea"><div class="hubhdr"><button class="iconbtn" id="idBack"></button><div class="info"><b id="idTitle"></b></div></div><div id="ideaBody"></div></section>
+  <section class="screen" id="s-pages"><div class="hubhdr"><button class="iconbtn" id="pgBack"></button><div class="info"><b id="pgTitle"></b></div></div><div id="pagesBody"></div></section>
+
+  <section class="screen" id="s-call">
+    <div class="callWrap" id="callWrap">
+      <video id="callRemote" playsinline autoplay></video>
+      <div class="callShade"></div>
+      <video id="callLocal" playsinline autoplay muted></video>
+      <div class="callAv" id="callAv"></div>
+      <div class="callTop">
+        <div class="callWho" id="callWho"></div>
+        <div class="callSub" id="callState"></div>
+      </div>
+      <div class="callCtl">
+        <button class="cbtn" id="cmMute" aria-label="Mute"></button>
+        <button class="cbtn" id="cmCam" aria-label="Video"></button>
+        <button class="cbtn" id="cmFlip" aria-label="Switch camera"></button>
+        <button class="cbtn" id="cmSpk" aria-label="Speaker"></button>
+        <button class="cbtn" id="cmVol" aria-label="Volume"></button>
+        <button class="cbtn end" id="cmEnd" aria-label="End call"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-thread">
+    <div class="thdr">
+      <button class="iconbtn" id="thBack" aria-label="Back"></button>
+      <div class="av sm" id="thAv">?</div>
+      <div class="info"><b id="thName">Chat</b><small id="thSub"></small></div>
+      <button class="iconbtn" id="thTamin" aria-label="اطمن عليا"></button>
+      <button class="iconbtn" id="thSearch" aria-label="بحث"></button>
+      <button class="iconbtn" id="thMenu" aria-label="Options"></button>
+    </div>
+    <div class="thsearch hidden" id="thSearchBar">
+      <div class="tsrow">
+        <input id="thSearchIn" type="search" placeholder="ابحث في هذه المحادثة" autocomplete="off">
+        <span class="tsn" id="thSearchN"></span>
+        <button class="snav" id="thPrev" aria-label="النتيجة السابقة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5 12 8.5l6 6"/></svg></button>
+        <button class="snav" id="thNext" aria-label="النتيجة التالية"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5l6-6"/></svg></button>
+        <button class="sx" id="thSearchX" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="thresults hidden" id="thResults"></div>
+    </div>
+    <div class="fxLayer" id="fxLayer" aria-hidden="true"></div>
+    <div class="schedbar hidden" id="blockBar"></div>
+    <div class="pinbar hidden" id="pinBar"></div>
+    <div class="vroom hidden" id="vroomBar"></div>
+    <div class="schedbar hidden" id="vanishBar"></div>
+    <div id="msgs"></div>
+    <button class="toBottom" id="toBottom" aria-label="النزول إلى آخر رسالة">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+      <b id="toBottomN">0</b>
+    </button>
+    <div class="schedbar hidden" id="schedBar"></div>
+    <div class="replybar hidden" id="replyBar">
+      <div class="rbinfo"><b id="rbName"></b><span id="rbText"></span></div>
+      <button id="rbX" aria-label="Cancel reply">X</button>
+    </div>
+    <div class="mnbar hidden" id="mnBar"></div>
+    <div class="cmp" id="cmpBar">
+      <button class="round" id="btnPhoto" aria-label="Photo"></button>
+      <textarea id="msgInput" rows="1" data-i18n-ph="thread.placeholder" placeholder="Message"></textarea>
+      <button class="round" id="btnEmoji" aria-label="Emoji"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2a4.4 4.4 0 0 0 7 0"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/></svg></button>
+      <button class="round" id="btnMore" aria-label="More"></button>
+      <button class="round main" id="btnMain" aria-label="Send"></button>
+    </div>
+    <div class="recbar hidden" id="recBar">
+      <span class="rdot"></span>
+      <span class="rtime" id="recTime">0:00</span>
+      <span id="recText"></span>
+      <span class="rwave"></span>
+      <button class="rbtn" id="recCancel" aria-label="Cancel">X</button>
+      <button class="rbtn rs" id="recSend" aria-label="Send voice note"></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-search">
+    <div class="searchbar"><input id="qMsgs" data-i18n-ph="search.placeholder" placeholder="ابحث في المحادثات والناس والرسايل والريلز والمنشورات"><button id="qMic" class="qmic" aria-label="بحث بالصوت" title="بحث بالصوت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0v-5a3 3 0 0 0-3-3Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button></div>
+    <div id="findResults"></div>
+    <div id="msgResults"></div>
+  </section>
+
+  <section class="screen" id="s-profile"></section>
+  <section class="screen" id="s-set"></section>
+  <section class="screen" id="s-user"></section>
+  <section class="screen" id="s-admin"></section>
+
+  <nav class="bn">
+    <button id="nvChats" class="on"><span class="dot hidden" id="navDot"></span></button>
+    <button id="nvCommunity"></button>
+    <button id="nvReels"></button>
+    <button id="nvStories" class="orb"><span class="dot hidden" id="storyDot"></span></button>
+    <button id="nvCalls"></button>
+    <button id="nvMe"></button>
+  </nav>
+</div>
+
+<div class="lockscr hidden" id="lockScr"></div>
+<div class="storyview" id="storyView"></div>
+<div class="sheetwrap" id="sheetWrap"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept="image/*" class="hidden">
+<button class="commfab" id="commFab"></button>
+<script src="/qr.js?v=1"></script>
+<script src="/app.js?v=483"></script>
+</body>
+</html>
